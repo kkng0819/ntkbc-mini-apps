@@ -10,8 +10,8 @@
 html.ntkbc-locked,html.ntkbc-locked body{overflow:hidden!important}
 html.ntkbc-locked body>*:not(#ntkbcGate){visibility:hidden!important;pointer-events:none!important}
 html.ntkbc-locked #ntkbcGate{
-  display:flex;position:fixed;inset:0;z-index:2147483647;overflow:auto;-webkit-overflow-scrolling:touch;
-  align-items:center;justify-content:center;padding:1.25rem;
+  display:flex;flex-direction:column;position:fixed;inset:0;z-index:2147483647;overflow:auto;-webkit-overflow-scrolling:touch;
+  align-items:center;justify-content:center;padding:1.25rem 1.25rem max(1.25rem,env(safe-area-inset-bottom));
   background-color:#FAF7F2;
   background-image:
     radial-gradient(600px 420px at 12% 8%,rgba(207,227,216,.72),transparent 65%),
@@ -32,6 +32,7 @@ html.ntkbc-locked #ntkbcGate{
 #ntkbcGate .ng-ch{font-size:1rem;color:#5A7671;font-weight:700;margin:0;letter-spacing:.06em}
 #ntkbcGate h1{font-family:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif;font-size:1.6rem;line-height:1.38;margin:.35rem 0 .45rem;color:#2D4A47}
 #ntkbcGate .ng-sub{font-size:.95rem;color:#667876;margin:0 0 1.2rem}
+#ntkbcGate .ng-foot{width:100%;text-align:center;font-size:.95rem;color:#5A7671;font-weight:600;margin:1rem 0 0;padding:.25rem .5rem;letter-spacing:.03em;flex-shrink:0}
 #ntkbcGate label{display:block;text-align:left;font-size:1.05rem;font-weight:700;margin:0 0 .45rem;color:#2C3333}
 #ntkbcGate input{
   display:block;width:100%;font-size:1.35rem;min-height:3.3rem;padding:.55rem .9rem;
@@ -416,6 +417,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
     <div id="ntkbcErr" class="ng-err" role="alert" aria-live="polite"></div>
     <button id="ntkbcGo" type="submit">進入靈修</button>
   </form>
+  <p class="ng-foot">🌟供牛頭角浸信會成人牧區內部使用🌟</p>
 </div>
 <script>
 (function(){var d=document.documentElement,g=document.getElementById('ntkbcGate'),f=document.getElementById('ntkbcForm'),pw=document.getElementById('ntkbcPw'),er=document.getElementById('ntkbcErr');
