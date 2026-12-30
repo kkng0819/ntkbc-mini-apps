@@ -395,6 +395,25 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
   .modal-bg{align-items:center}
   .modal{border-radius:26px}
 }
+
+/* Mandarin read-aloud buttons */
+.sec-side{display:flex;align-items:center;gap:.5rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.sec-head{flex-wrap:wrap}
+.read-btn{
+  min-height:44px;min-width:6.4rem;padding:.35rem .9rem;border-radius:999px;
+  border:1.5px solid rgba(73,115,101,.38);
+  background:linear-gradient(135deg,#E7F2EC,#E2EEF6);
+  color:#26423E;font-weight:700;font-size:.86em;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.3rem;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(78,96,92,.06);transition:transform .12s,background .15s
+}
+.read-btn:active{transform:scale(.96)}
+.read-btn.playing{
+  background:linear-gradient(135deg,#F3DCE2,#F8E9ED);
+  border-color:rgba(140,82,98,.5);color:#6E414E
+}
+.read-all-row{position:relative;display:flex;justify-content:center;margin-top:.8rem}
+.read-all-row .read-btn{min-height:48px;padding:.45rem 1.3rem;font-size:.95em}
 </style>
 </head>
 <body>
@@ -468,13 +487,15 @@ fo();window.addEventListener('load',function(){fo();setTimeout(fo,300)});
     </div>
     <h1 class="hero-ref" id="heroRef">詩篇 1篇</h1>
     <p class="hero-title" id="heroTitle">智慧詩・兩條道路的對比</p>
+    <div class="read-all-row"><button type="button" class="read-btn" data-read="all" aria-pressed="false" aria-label="朗讀今日全部內容（普通話）">🔊 朗讀今日全部</button></div>
   </section>
 
   <!-- 1. 分段經文 -->
   <article class="card c-scripture">
     <div class="sec-head">
       <h2 class="sec-title"><span class="sec-num">1</span>今日分段經文</h2>
-      <span class="sec-sub">和合本（信望愛）</span>
+      <span class="sec-side"><span class="sec-sub">和合本（信望愛）</span>
+      <button type="button" class="read-btn" data-read="verses" aria-pressed="false" aria-label="朗讀今日分段經文（普通話）">🔊 朗讀</button></span>
     </div>
     <div class="verses" id="versesBox"></div>
   </article>
@@ -483,7 +504,8 @@ fo();window.addEventListener('load',function(){fo();setTimeout(fo,300)});
   <article class="card c-exp">
     <div class="sec-head">
       <h2 class="sec-title"><span class="sec-num">2</span>經文中心思想</h2>
-      <span class="sec-sub">信望愛註釋精華</span>
+      <span class="sec-side"><span class="sec-sub">信望愛註釋精華</span>
+      <button type="button" class="read-btn" data-read="exp" aria-pressed="false" aria-label="朗讀經文中心思想（普通話）">🔊 朗讀</button></span>
     </div>
     <div class="exp-box" id="expBox"></div>
   </article>
@@ -492,7 +514,8 @@ fo();window.addEventListener('load',function(){fo();setTimeout(fo,300)});
   <article class="card c-app">
     <div class="sec-head">
       <h2 class="sec-title"><span class="sec-num">3</span>生活實踐應用</h2>
-      <span class="sec-sub">成人牧區同行</span>
+      <span class="sec-side"><span class="sec-sub">成人牧區同行</span>
+      <button type="button" class="read-btn" data-read="app" aria-pressed="false" aria-label="朗讀生活實踐應用（普通話）">🔊 朗讀</button></span>
     </div>
     <p class="app-text" id="appBox"></p>
     <div class="vision-tags">
@@ -505,6 +528,7 @@ fo();window.addEventListener('load',function(){fo();setTimeout(fo,300)});
   <article class="card c-pray">
     <div class="sec-head">
       <h2 class="sec-title"><span class="sec-num">4</span>祈禱與今日靈修感想</h2>
+      <span class="sec-side"><button type="button" class="read-btn" data-read="pray" aria-pressed="false" aria-label="朗讀祈禱引導（普通話）">🔊 朗讀</button></span>
     </div>
     <p class="pray-guide" id="prayBox"></p>
 
@@ -559,6 +583,7 @@ fo();window.addEventListener('load',function(){fo();setTimeout(fo,300)});
     <div class="modal-bd" style="line-height:1.8">
       <p style="margin-top:0"><strong>歡迎使用「2027 詩篇 365 日靈修」！</strong>呢個小程式專為牛頭角浸信會成人牧區（46–69 歲）弟兄姊妹設計，伴大家喺 2027 年用一年時間細讀全卷 150 篇詩篇，實踐<strong>「靜中得力」</strong>與<strong>「與鄰舍同行，經歷神」</strong>。</p>
       <p><strong>1. 每日四步靈修：</strong>順住由上而下閱讀：① 分段經文（和合本）→ ② 經文中心思想 → ③ 生活實踐應用 → ④ 祈禱與今日靈修感想。可以喺「今日靈修感想」寫低心得，再用「複製今日靈修感想」保存。</p>
+      <p><strong>🔊 普通話朗讀：</strong>每個重點內容旁邊都有「朗讀」按鈕，按一下會用普通話讀出該段內容；再按同一按鈕（變成「停止」）就會停止。標題下面的「朗讀今日全部」會順序讀出今日四部分。</p>
       <p><strong>2. 調整字體大小：</strong>按頂部 <strong>A− / A＋</strong> 可自由調校字體（16px 至 28px），系統會記住你嘅設定。</p>
       <p><strong>3. 365 日目錄：</strong>按「目錄」可按月份、詩篇五卷，或者直接揀詩篇第 1–150 篇跳轉。</p>
       <p><strong>4. 離線說明：</strong>本程式免費、免註冊、可離線閱讀。如想要保留每次的靈修感想，請自行複製至電話中的其他位置或APP，資料刪除教會不會負責。</p>
@@ -664,7 +689,130 @@ fo();window.addEventListener('load',function(){fo();setTimeout(fo,300)});
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
 
+
+  // ===== 普通話朗讀（Web Speech API，離線、免註冊）=====
+  var synth = window.speechSynthesis;
+  var canSpeak = !!(synth && typeof window.SpeechSynthesisUtterance === "function");
+  var readKey = null;      // which section is playing
+  var readSeq = 0;         // invalidates stale callbacks
+  var readChunks = [];
+  var readIdx = 0;
+  var READ_IDLE = { verses: "🔊 朗讀", exp: "🔊 朗讀", app: "🔊 朗讀", pray: "🔊 朗讀", all: "🔊 朗讀今日全部" };
+
+  function normLang(v) { return String((v && v.lang) || "").replace(/_/g, "-").toLowerCase(); }
+  function isCantonese(v) {
+    var l = normLang(v), n = String((v && v.name) || "").toLowerCase();
+    return l.indexOf("zh-hk") === 0 || l.indexOf("yue") === 0 || l.indexOf("zh-mo") === 0
+      || /cantonese|粵|粤|hong ?kong|香港/.test(n);
+  }
+  function pickMandarinVoice() {
+    var voices = [];
+    try { voices = synth.getVoices() || []; } catch (e) { return null; }
+    var i, v, l, n;
+    for (i = 0; i < voices.length; i++) {
+      v = voices[i]; l = normLang(v);
+      if ((l === "zh-cn" || l.indexOf("zh-cn-") === 0 || l.indexOf("cmn-hans-cn") === 0 || l === "cmn-cn") && !isCantonese(v)) return v;
+    }
+    for (i = 0; i < voices.length; i++) {
+      v = voices[i]; l = normLang(v); n = String(v.name || "").toLowerCase();
+      if (isCantonese(v)) continue;
+      if (/mandarin|普通話|普通话|國語|国语|putonghua/.test(n) || l.indexOf("cmn") === 0 || l === "zh" || l.indexOf("zh-tw") === 0 || l.indexOf("zh-sg") === 0) return v;
+    }
+    return null;
+  }
+  if (canSpeak) { try { synth.getVoices(); } catch (e) {} }
+
+  function paintReadButtons() {
+    var btns = document.querySelectorAll("[data-read]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i], k = b.getAttribute("data-read"), on = (k === readKey);
+      b.textContent = on ? "⏹ 停止" : READ_IDLE[k];
+      b.classList.toggle("playing", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function stopReading() {
+    readSeq++;
+    readKey = null;
+    readChunks = [];
+    readIdx = 0;
+    if (canSpeak) { try { synth.cancel(); } catch (e) {} }
+    paintReadButtons();
+  }
+
+  function splitForSpeech(text) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+    var parts = clean.match(/[^。！？；!?;]+[。！？；!?;]*/g) || [clean];
+    var out = [], buf = "";
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (buf && (buf + p).length > 80) { out.push(buf); buf = p; }
+      else buf += p;
+    }
+    if (buf) out.push(buf);
+    return out;
+  }
+
+  function speakChunk(seq) {
+    if (seq !== readSeq) return;
+    if (readIdx >= readChunks.length) { readKey = null; paintReadButtons(); return; }
+    var u = new window.SpeechSynthesisUtterance(readChunks[readIdx++]);
+    u.lang = "zh-CN";
+    u.rate = 0.95;
+    var voice = pickMandarinVoice();
+    if (voice) u.voice = voice;
+    u.onend = function(){ if (seq === readSeq) speakChunk(seq); };
+    u.onerror = function(ev){
+      if (seq !== readSeq) return;
+      var err = ev && ev.error;
+      if (err === "interrupted" || err === "canceled") return;
+      readSeq++; readKey = null; paintReadButtons();
+      toast("未能播放朗讀，請稍後再試");
+    };
+    try { synth.speak(u); } catch (e) { readKey = null; paintReadButtons(); toast("未能播放朗讀，請稍後再試"); }
+  }
+
+  function readTextFor(key) {
+    var item = BY_DAY[curDay];
+    if (!item) return "";
+    var verses = item.r + "。";
+    for (var i = 0; i < item.v.length; i++) verses += "第" + item.v[i][0] + "節，" + item.v[i][1];
+    if (key === "verses") return verses;
+    if (key === "exp") return "經文中心思想。" + item.e;
+    if (key === "app") return "生活實踐應用。" + item.a;
+    if (key === "pray") return "祈禱引導。" + item.p;
+    if (key === "all") return "今日分段經文。" + verses + "經文中心思想。" + item.e + "生活實踐應用。" + item.a + "祈禱引導。" + item.p;
+    return "";
+  }
+
+  function toggleReading(key) {
+    if (!canSpeak) { toast("呢部裝置嘅瀏覽器未能播放朗讀"); return; }
+    if (readKey === key) { stopReading(); return; }
+    var text = readTextFor(key);
+    stopReading();
+    var chunks = splitForSpeech(text);
+    if (!chunks.length) { toast("未有內容可朗讀"); return; }
+    readKey = key;
+    readChunks = chunks;
+    readIdx = 0;
+    paintReadButtons();
+    try { synth.resume(); } catch (e) {}
+    speakChunk(readSeq);
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-read]");
+    if (!b) return;
+    toggleReading(b.getAttribute("data-read"));
+  });
+  window.addEventListener("pagehide", stopReading);
+  window.addEventListener("beforeunload", stopReading);
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) stopReading(); });
+
   function renderDay(day, scrollTop) {
+    if (readKey !== null) stopReading();
     curDay = Math.max(1, Math.min(365, day));
     var item = BY_DAY[curDay];
     if (!item) return;
